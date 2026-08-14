@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Merugumala Sobha Vinay Babu — Full Stack Developer and AI Enthusiast.">
+  <meta name="author" content="Merugumala Sobha Vinay Babu">
+  <title>Vinay Babu — Full Stack Developer & AI Enthusiast</title>
+
+  <style>
+    :root {
+      --bg: #030711;
+      --panel: rgba(5, 14, 29, .70);
+      --panel2: rgba(8, 20, 39, .82);
+      --line: rgba(148, 190, 255, .15);
+      --text: #f5f8ff;
+      --muted: #a8b6c9;
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --violet: #8b5cf6;
+      --green: #34d399;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      color: var(--text);
+      background: #020711;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Full-width blurred background layer */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -35px;
+      z-index: -10;
+      background: url("PROFILE PIC.jpg") center / cover no-repeat;
+      filter: blur(22px);
+      transform: scale(1.08);
+      opacity: .58;
+    }
+
+    /* Dark professional overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -9;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg,
+          rgba(2, 7, 17, .95) 0%,
+          rgba(2, 7, 17, .76) 40%,
+          rgba(2, 7, 17, .50) 70%,
+          rgba(2, 7, 17, .78) 100%),
+        linear-gradient(180deg,
+          rgba(2, 7, 17, .30),
+          rgba(2, 7, 17, .86));
+    }
+
+    /* Keep the actual photo complete and uncropped in the center */
+    .full-photo {
+      position: fixed;
+      inset: 0;
+      z-index: -8;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .full-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      opacity: .78;
+    }
+
+    body:has(.nav.scrolled)::after {
+      background: rgba(2, 7, 17, .80)
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    ::selection {
+      background: var(--blue);
+      color: #fff
+    }
+
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      z-index: 9999;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet))
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #020711;
+      display: grid;
+      place-items: center;
+      transition: .7s
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    .loaderMark {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      font-weight: 900;
+      font-size: 21px;
+      box-shadow: 0 0 50px rgba(56, 189, 248, .3);
+      animation: pulse 1s infinite alternate
+    }
+
+    .loader p {
+      margin-top: 14px;
+      text-align: center;
+      color: #8092aa;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase
+    }
+
+    @keyframes pulse {
+      to {
+        transform: scale(1.08)
+      }
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      z-index: 1000;
+      transition: .3s
+    }
+
+    .nav.scrolled {
+      background: rgba(2, 7, 17, .72);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(22px)
+    }
+
+    .navInner {
+      width: min(calc(100% - 40px), var(--max));
+      height: 100%;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -.3px
+    }
+
+    .brandMark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      box-shadow: 0 8px 28px rgba(37, 99, 235, .3)
+    }
+
+    .navLinks {
+      display: flex;
+      gap: 2px
+    }
+
+    .navLinks a {
+      position: relative;
+      padding: 10px 11px;
+      color: #aab8ca;
+      font-size: 12px;
+      transition: .2s
+    }
+
+    .navLinks a:hover,
+    .navLinks a.active {
+      color: #fff
+    }
+
+    .navLinks a:after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cyan);
+      transform: scaleX(0);
+      transition: .2s
+    }
+
+    .navLinks a.active:after {
+      transform: scaleX(1)
+    }
+
+    .menu {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .05);
+      color: #fff
+    }
+
+    main {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    section {
+      width: min(calc(100% - 40px), var(--max));
+      max-width: var(--max);
+      margin-left: auto;
+      margin-right: auto;
+      padding: 105px 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 125px
+    }
+
+    .heroContent {
+      max-width: 760px
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(4, 16, 32, .55);
+      backdrop-filter: blur(10px);
+      color: #a9b9cc;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px
+    }
+
+    .status {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 15px var(--green)
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 7vw, 94px);
+      line-height: .91;
+      letter-spacing: -6px;
+      margin: 23px 0 18px
+    }
+
+    .hero h1 .name {
+      display: block
+    }
+
+    .hero h1 .accent {
+      display: block;
+      background: linear-gradient(100deg, #fff, var(--cyan), #818cf8);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text
+    }
+
+    .role {
+      color: #63c7ff;
+      font-size: 18px;
+      font-weight: 750
+    }
+
+    .heroText {
+      max-width: 650px;
+      color: #c0cede;
+      font-size: 15px;
+      margin-top: 14px
+    }
+
+    .heroMeta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px 20px;
+      margin-top: 18px;
+      color: #b0c1d4;
+      font-size: 12px
+    }
+
+    .heroMeta a:hover {
+      color: var(--cyan)
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 750;
+      transition: .25s
+    }
+
+    .btn:hover {
+      transform: translateY(-3px)
+    }
+
+    .primary {
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 12px 35px rgba(37, 99, 235, .28)
+    }
+
+    .outline {
+      border: 1px solid rgba(56, 189, 248, .5);
+      background: rgba(8, 25, 48, .34);
+      backdrop-filter: blur(12px)
+    }
+
+    .heroStats {
+      display: flex;
+      gap: 35px;
+      margin-top: 40px
+    }
+
+    .heroStats strong {
+      display: block;
+      font-size: 24px
+    }
+
+    .heroStats span {
+      display: block;
+      color: #8195ad;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px
+    }
+
+    .sectionHead {
+      margin-bottom: 42px
+    }
+
+    .kicker {
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 9px
+    }
+
+    .sectionHead h2 {
+      font-size: clamp(38px, 5vw, 65px);
+      line-height: .98;
+      letter-spacing: -3px
+    }
+
+    .sectionHead p {
+      max-width: 650px;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .glass {
+      background: linear-gradient(145deg, rgba(7, 22, 42, .72), rgba(3, 12, 25, .70));
+      border: 1px solid var(--line);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .22);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    .card {
+      padding: 30px;
+      border-radius: 20px
+    }
+
+    .card h3 {
+      font-size: 21px
+    }
+
+    .card p {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .quote {
+      padding: 15px 17px;
+      border-left: 2px solid var(--cyan);
+      background: rgba(37, 99, 235, .07);
+      font-style: italic
+    }
+
+    .profileList {
+      margin-top: 14px
+    }
+
+    .profileRow {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px
+    }
+
+    .profileRow span {
+      color: #8295ad
+    }
+
+    .skillsWrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px
+    }
+
+    .skillGroup {
+      padding: 23px;
+      border-radius: 17px
+    }
+
+    .skillGroup h3 {
+      font-size: 15px;
+      margin-bottom: 13px
+    }
+
+    .skillTags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .skillTag {
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .035);
+      color: #c8d7e8;
+      font-size: 10px;
+      transition: .2s
+    }
+
+    .skillTag:hover {
+      border-color: rgba(56, 189, 248, .5);
+      transform: translateY(-2px)
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .project {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      border-radius: 19px;
+      transition: .3s
+    }
+
+    .project:before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(circle at 80% 10%, rgba(56, 189, 248, .15), transparent 32%);
+      pointer-events: none
+    }
+
+    .project:hover {
+      transform: translateY(-7px);
+      border-color: rgba(56, 189, 248, .38)
+    }
+
+    .projectNo {
+      color: #5d7490;
+      font-size: 10px;
+      letter-spacing: 2px
+    }
+
+    .projectIcon {
+      font-size: 24px;
+      margin: 18px 0 12px
+    }
+
+    .project h3 {
+      font-size: 18px
+    }
+
+    .projectTech {
+      color: #55c3ff;
+      font-size: 10px;
+      margin-top: 4px
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px
+    }
+
+    .project ul {
+      padding-left: 16px;
+      margin-top: 12px;
+      color: #9fb0c4;
+      font-size: 11px
+    }
+
+    .project li {
+      margin: 5px 0
+    }
+
+    .timeline {
+      max-width: 900px;
+      position: relative
+    }
+
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(var(--blue), transparent)
+    }
+
+    .experience {
+      position: relative;
+      padding-left: 43px;
+      margin-bottom: 42px
+    }
+
+    .tDot {
+      position: absolute;
+      left: 1px;
+      top: 5px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 3px solid #071222;
+      box-shadow: 0 0 18px var(--cyan)
+    }
+
+    .date {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: rgba(37, 99, 235, .12);
+      color: #62baff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px
+    }
+
+    .experience h3 {
+      font-size: 19px;
+      margin-top: 7px
+    }
+
+    .company {
+      color: #54c1ff;
+      font-size: 12px
+    }
+
+    .experience p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 780px
+    }
+
+    .credentials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px
+    }
+
+    .credential {
+      padding: 23px;
+      border-radius: 17px
+    }
+
+    .credentialIcon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(37, 99, 235, .12);
+      color: var(--cyan);
+      font-size: 12px;
+      margin-bottom: 14px
+    }
+
+    .credential h3 {
+      font-size: 15px
+    }
+
+    .credential p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px
+    }
+
+    .contactBox {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 45px;
+      padding: 38px;
+      border-radius: 22px
+    }
+
+    .contactBox h2 {
+      font-size: clamp(40px, 5vw, 65px);
+      line-height: .97;
+      letter-spacing: -3px
+    }
+
+    .contactBox>div>p {
+      max-width: 500px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px
+    }
+
+    .contactLinks {
+      display: grid;
+      gap: 9px;
+      margin-top: 22px;
+      color: #b4c5d8;
+      font-size: 12px
+    }
+
+    .contactLinks a:hover {
+      color: var(--cyan)
+    }
+
+    .form {
+      display: grid;
+      gap: 10px
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .22);
+      color: #fff;
+      outline: none;
+      font-size: 12px
+    }
+
+    .field:focus {
+      border-color: var(--cyan)
+    }
+
+    textarea.field {
+      min-height: 130px;
+      resize: vertical
+    }
+
+    footer {
+      width: min(calc(100% - 40px), var(--max));
+      margin: auto;
+      padding: 28px 0 45px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      color: #7e91a9;
+      font-size: 10px
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .75s, transform .75s
+    }
+
+    .js-enabled .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(max-width:950px) {
+      .navLinks {
+        display: none
+      }
+
+      .menu {
+        display: grid;
+        place-items: center
+      }
+
+      .navLinks.open {
+        position: fixed;
+        top: 82px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        background: rgba(3, 12, 25, .96);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        backdrop-filter: blur(20px)
+      }
+
+      .grid2,
+      .contactBox {
+        grid-template-columns: 1fr
+      }
+
+      .skillsWrap {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .projects {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .credentials {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:650px) {
+      section {
+        padding: 78px 0
+      }
+
+      body::before {
+        background-position: center center;
+      }
+
+      .full-photo img {
+        object-fit: contain;
+        object-position: center center;
+      }
+
+      body::after {
+        background: linear-gradient(180deg, rgba(2, 7, 17, .84), rgba(2, 7, 17, .92))
+      }
+
+      .hero {
+        padding-top: 115px;
+        min-height: 100vh
+      }
+
+      .hero h1 {
+        font-size: 51px;
+        letter-spacing: -4px
+      }
+
+      .heroText {
+        font-size: 13px
+      }
+
+      .heroStats {
+        gap: 22px
+      }
+
+      .skillsWrap,
+      .projects,
+      .credentials {
+        grid-template-columns: 1fr
+      }
+
+      .contactBox {
+        padding: 25px 21px
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px
+      }
+    }
+
+    /* Final layout safety */
+    *,
+    *::before,
+    *::after {
+      max-width: 100%;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .navInner,
+    footer {
+      width: min(calc(100% - 40px), var(--max));
+      max-width: var(--max);
+    }
+
+    @media (max-width: 650px) {
+      section {
+        width: calc(100% - 30px);
+        max-width: calc(100% - 30px);
+      }
+
+      .full-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="full-photo" aria-hidden="true">
+    <img src="PROFILE PIC.jpg" alt="">
+  </div>
+
+  <div class="loader" id="loader">
+    <div>
+      <div class="loaderMark">VB</div>
+      <p>Initializing Portfolio</p>
+    </div>
+  </div>
+
+  <div id="progress"></div>
+
+  <header class="nav" id="nav">
+    <div class="navInner">
+      <a href="#home" class="brand">
+        <span class="brandMark">VB</span>
+        <span>Vinay Babu</span>
+      </a>
+
+      <nav class="navLinks" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="menu" id="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="heroContent reveal">
+
+        <div class="eyebrow">
+          <span class="status"></span>
+          Open to opportunities
+        </div>
+
+        <h1>
+          <span class="name">Merugumala Sobha</span>
+          <span class="accent">Vinay Babu</span>
+        </h1>
+
+        <div class="role">
+          Full Stack Developer & AI Enthusiast
+        </div>
+
+        <p class="heroText">
+          Computer Science undergraduate graduating in 2026, with hands-on
+          experience building full-stack applications and AI-powered solutions.
+          I enjoy turning real-world problems into clean, scalable digital products.
+        </p>
+
+        <div class="heroMeta">
+          <a href="mailto:vinaymerugumala1@gmail.com">✉ vinaymerugumala1@gmail.com</a>
+          <a href="tel:+919381762369">☎ +91 9381762369</a>
+          <span>⌖ India</span>
+        </div>
+
+        <div class="heroMeta">
+          <a href="https://linkedin.com/in/sobha-vinay-babu-merugumala-6911a0328" target="_blank">LinkedIn ↗</a>
+          <a href="https://github.com/Vinaymerugumala/" target="_blank">GitHub ↗</a>
+        </div>
+
+        <div class="actions">
+          <a href="#projects" class="btn primary">View Selected Work →</a>
+          <a href="#contact" class="btn outline">Let's Connect</a>
+        </div>
+
+        <div class="heroStats">
+          <div>
+            <strong>8.3</strong>
+            <span>CGPA</span>
+          </div>
+          <div>
+            <strong>3</strong>
+            <span>Projects</span>
+          </div>
+          <div>
+            <strong>2</strong>
+            <span>Internships</span>
+          </div>
+          <div>
+            <strong>2026</strong>
+            <span>Graduation</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sectionHead reveal">
+        <div class="kicker">01 — About</div>
+        <h2>Engineering with curiosity. Building with purpose.</h2>
+        <p>
+          My focus is the intersection of full-stack engineering, AI and practical
+          problem solving.
+        </p>
+      </div>
+
+      <div class="grid2">
+        <article class="card glass reveal">
+          <h3>Professional Summary</h3>
+          <p>
+            Computer Science undergraduate (2026) with hands-on experience in Full
+            Stack Development using React.js, Node.js, Express.js, MongoDB and REST APIs.
+            Built AI-powered web applications using OpenAI GPT APIs and prompt engineering.
+          </p>
+          <p>
+            Passionate about developing scalable applications, solving real-world
+            problems and contributing to modern full-stack and AI-driven products.
+          </p>
+          <p class="quote">
+            Problem Solving · Analytical Thinking · Team Collaboration · Adaptability
+          </p>
+        </article>
+
+        <article class="card glass reveal">
+          <h3>Quick Profile</h3>
+
+          <div class="profileList">
+            <div class="profileRow"><span>Degree</span><strong>B.Tech — CSE</strong></div>
+            <div class="profileRow"><span>College</span><strong>SR Gudlavalleru Engineering College</strong></div>
+            <div class="profileRow"><span>CGPA</span><strong>8.3</strong></div>
+            <div class="profileRow"><span>Graduation</span><strong>2026</strong></div>
+            <div class="profileRow"><span>Location</span><strong>India</strong></div>
+            <div class="profileRow"><span>Availability</span><strong>Open to opportunities</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sectionHead reveal">
+        <div class="kicker">02 — Expertise</div>
+        <h2>A practical toolkit for modern development.</h2>
+        <p>Core technologies and engineering concepts from my academic and internship experience.</p>
+      </div>
+
+      <div class="skillsWrap">
+        <article class="skillGroup glass reveal">
+          <h3>Languages</h3>
+          <div class="skillTags">
+            <span class="skillTag">JavaScript</span>
+            <span class="skillTag">Python</span>
+            <span class="skillTag">Java</span>
+            <span class="skillTag">SQL</span>
+          </div>
+        </article>
+
+        <article class="skillGroup glass reveal">
+          <h3>Frontend</h3>
+          <div class="skillTags">
+            <span class="skillTag">React.js</span>
+            <span class="skillTag">HTML5</span>
+            <span class="skillTag">CSS3</span>
+          </div>
+        </article>
+
+        <article class="skillGroup glass reveal">
+          <h3>Backend</h3>
+          <div class="skillTags">
+            <span class="skillTag">Node.js</span>
+            <span class="skillTag">Express.js</span>
+            <span class="skillTag">REST APIs</span>
+          </div>
+        </article>
+
+        <article class="skillGroup glass reveal">
+          <h3>Databases</h3>
+          <div class="skillTags">
+            <span class="skillTag">MongoDB</span>
+            <span class="skillTag">MySQL</span>
+          </div>
+        </article>
+
+        <article class="skillGroup glass reveal">
+          <h3>AI & Development</h3>
+          <div class="skillTags">
+            <span class="skillTag">OpenAI GPT APIs</span>
+            <span class="skillTag">Prompt Engineering</span>
+            <span class="skillTag">NLP</span>
+          </div>
+        </article>
+
+        <article class="skillGroup glass reveal">
+          <h3>Engineering</h3>
+          <div class="skillTags">
+            <span class="skillTag">Git</span>
+            <span class="skillTag">GitHub</span>
+            <span class="skillTag">OOP</span>
+            <span class="skillTag">DSA</span>
+            <span class="skillTag">Agile</span>
+            <span class="skillTag">SDLC</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sectionHead reveal">
+        <div class="kicker">03 — Selected Work</div>
+        <h2>Projects where engineering meets real problems.</h2>
+        <p>A selection of full-stack and AI applications developed through hands-on work.</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="project glass reveal">
+          <div class="projectNo">PROJECT 01</div>
+          <div class="projectIcon">◈</div>
+          <h3>AI Document Q&A Assistant</h3>
+          <div class="projectTech">Python · OpenAI GPT APIs · REST APIs</div>
+          <p>AI-powered document question-answering application.</p>
+          <ul>
+            <li>Integrated OpenAI GPT APIs for context-aware responses.</li>
+            <li>Used prompt engineering to improve response quality.</li>
+            <li>Performed testing, debugging and performance optimization.</li>
+          </ul>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="projectNo">PROJECT 02</div>
+          <div class="projectIcon">⌁</div>
+          <h3>Cloud File Manager</h3>
+          <div class="projectTech">React.js · Node.js · Express.js · MongoDB · AWS S3</div>
+          <p>Full-stack cloud file management application.</p>
+          <ul>
+            <li>Built REST APIs and CRUD operations.</li>
+            <li>Integrated AWS S3 for secure cloud storage.</li>
+            <li>Developed responsive interfaces with Git/GitHub.</li>
+          </ul>
+        </article>
+
+        <article class="project glass reveal">
+          <div class="projectNo">PROJECT 03</div>
+          <div class="projectIcon">+</div>
+          <h3>Online Doctor Appointment System</h3>
+          <div class="projectTech">React.js · Node.js · Express.js · MongoDB</div>
+          <p>Healthcare application for appointment scheduling and patient management.</p>
+          <ul>
+            <li>Developed REST APIs for application workflows.</li>
+            <li>Implemented appointment and patient management features.</li>
+            <li>Performed testing, debugging and enhancements.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sectionHead reveal">
+        <div class="kicker">04 — Experience</div>
+        <h2>Hands-on experience across AI and full-stack development.</h2>
+      </div>
+
+      <div class="timeline">
+
+        <article class="experience reveal">
+          <span class="tDot"></span>
+          <div class="date">INTERNSHIP · SMARTBRIDGE</div>
+          <h3>Artificial Intelligence Intern</h3>
+          <div class="company">SmartBridge</div>
+          <p>
+            Developed AI-powered applications using Python, OpenAI GPT APIs,
+            Prompt Engineering and NLP. Integrated REST APIs and worked on
+            improving AI response quality through prompt engineering, testing,
+            debugging and performance optimization.
+          </p>
+        </article>
+
+        <article class="experience reveal">
+          <span class="tDot"></span>
+          <div class="date">INTERNSHIP · SMARTBRIDGE</div>
+          <h3>Full Stack Development Intern</h3>
+          <div class="company">SmartBridge</div>
+          <p>
+            Developed full-stack applications using React.js, Node.js,
+            Express.js, MongoDB and MySQL. Built RESTful APIs, CRUD operations
+            and responsive interfaces while using Git and GitHub in an Agile
+            development environment.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sectionHead reveal">
+        <div class="kicker">05 — Education</div>
+        <h2>The academic foundation behind my engineering journey.</h2>
+      </div>
+
+      <div class="grid2">
+        <article class="card glass reveal">
+          <h3>B.Tech — Computer Science & Engineering</h3>
+          <p>Seshadri Rao Gudlavalleru Engineering College</p>
+          <p>2023 — 2026 · CGPA: 8.3</p>
+        </article>
+
+        <article class="card glass reveal">
+          <h3>Diploma</h3>
+          <p>AANM & VVRSR Polytechnic College, Gudlavalleru</p>
+          <p>2020 — 2023 · Percentage: 83%</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="sectionHead reveal">
+        <div class="kicker">06 — Certifications</div>
+        <h2>Continuous learning beyond the classroom.</h2>
+      </div>
+
+      <div class="credentials">
+        <article class="credential glass reveal">
+          <div class="credentialIcon">01</div>
+          <h3>Java Full Stack Certification</h3>
+          <p>TalentNext (Wipro)</p>
+        </article>
+
+        <article class="credential glass reveal">
+          <div class="credentialIcon">02</div>
+          <h3>OpenAI GPT-3 for Developers</h3>
+          <p>Infosys Springboard</p>
+        </article>
+
+        <article class="credential glass reveal">
+          <div class="credentialIcon">03</div>
+          <h3>Introduction to Natural Language Processing (NLP)</h3>
+          <p>Infosys Springboard</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contactBox glass reveal">
+
+        <div>
+          <div class="kicker">07 — Contact</div>
+          <h2>Let's build something meaningful.</h2>
+
+          <p>
+            I'm interested in full-stack development, AI-powered products and
+            opportunities where I can solve real-world problems with technology.
+          </p>
+
+          <div class="contactLinks">
+            <a href="mailto:vinaymerugumala1@gmail.com">✉ vinaymerugumala1@gmail.com</a>
+            <a href="tel:+919381762369">☎ +91 9381762369</a>
+            <a href="https://linkedin.com/in/sobha-vinay-babu-merugumala-6911a0328" target="_blank">LinkedIn ↗</a>
+            <a href="https://github.com/Vinaymerugumala/" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+
+        <form class="form" id="contactForm">
+          <input class="field" type="text" placeholder="Your name" required>
+          <input class="field" type="email" placeholder="Your email" required>
+          <input class="field" type="text" placeholder="Subject">
+          <textarea class="field" placeholder="Your message" required></textarea>
+          <button class="btn primary" type="submit">Send Message →</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Merugumala Sobha Vinay Babu</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add("js-enabled");
+
+    window.addEventListener("load", () => {
+      setTimeout(() => document.getElementById("loader").classList.add("hide"), 600);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const nav = document.getElementById("nav");
+    const progress = document.getElementById("progress");
+
+    window.addEventListener("scroll", () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (total > 0 ? (scrollY / total) * 100 : 0) + "%";
+      nav.classList.toggle("scrolled", scrollY > 30);
+    });
+
+    const menu = document.getElementById("menu");
+    const navLinks = document.getElementById("navLinks");
+
+    menu.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menu.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".navLinks a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menu.textContent = "☰";
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const sections = document.querySelectorAll("main section[id]");
+    const navItems = document.querySelectorAll(".navLinks a");
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(link => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + entry.target.id
+            );
+          });
+        }
+      });
+    }, { rootMargin: "-30% 0px -55% 0px" });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const button = e.target.querySelector("button");
+      const original = button.innerHTML;
+      button.innerHTML = "Message Ready ✓";
+      button.disabled = true;
+
+      setTimeout(() => {
+        button.innerHTML = original;
+        button.disabled = false;
+        e.target.reset();
+      }, 1800);
+    });
+  </script>
+
+</body>
+
+</html>
